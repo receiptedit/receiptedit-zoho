@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReceiptEdit for Zoho CRM</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="img/icon-64.png" width="28" height="28" alt="">
+    <div class="top-text">
+      <strong>ReceiptEdit</strong>
+      <span id="record-label" class="muted">Loading the record...</span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+  <p id="loading" class="loading">Loading the record from Zoho CRM...</p>
+
+  <main id="main" hidden>
+    <section class="row">
+      <label>Document
+        <select id="doc-type">
+          <option value="invoice">Invoice</option>
+          <option value="quote">Quote</option>
+          <option value="estimate">Estimate</option>
+          <option value="proforma">Proforma invoice</option>
+          <option value="receipt">Receipt</option>
+        </select>
+      </label>
+      <label>Layout
+        <select id="layout"></select>
+      </label>
+      <label id="payment-wrap" hidden>Paid by
+        <input id="payment-method" type="text" maxlength="60" placeholder="Card, cash, bank transfer">
+      </label>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <div class="card-head"><h2>From</h2><button type="button" id="edit-seller" class="link">Edit</button></div>
+        <div id="seller-view" class="party"></div>
+        <form id="seller-form" class="stack" hidden>
+          <label>Business name <input id="seller-name" maxlength="100" required></label>
+          <label>Address <textarea id="seller-address" rows="3" maxlength="300"></textarea></label>
+          <label>Email <input id="seller-email" type="email" maxlength="254"></label>
+          <label>Phone <input id="seller-phone" maxlength="40"></label>
+          <label>Tax ID <input id="seller-tax-id" maxlength="60"></label>
+          <div class="actions">
+            <button type="submit" class="secondary">Save for this CRM account</button>
+            <button type="button" id="seller-reset" class="link">Use the CRM company details</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Bill to</h2></div>
+        <div id="buyer-view" class="party"></div>
+      </div>
+    </section>
+
+    <section>
+      <table class="lines">
+        <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Discount</th><th class="num">Tax</th><th class="num">Amount</th></tr></thead>
+        <tbody id="lines-body"></tbody>
+      </table>
+    </section>
+
+    <section class="tax">
+      <h2>Tax</h2>
+      <label class="radio"><input type="radio" name="tax-mode" value="crm" id="tax-crm"> <span id="tax-crm-label">Taxes from Zoho CRM</span></label>
+      <label class="radio"><input type="radio" name="tax-mode" value="zip" id="tax-zip"> US sales tax by ZIP code</label>
+      <div id="zip-row" class="zip-row">
+        <input id="zip" inputmode="numeric" maxlength="10" placeholder="ZIP code" aria-label="ZIP code">
+        <button type="button" id="zip-lookup" class="secondary">Look up</button>
+        <input id="zip-rate" inputmode="decimal" maxlength="8" placeholder="Rate %" aria-label="Sales tax rate in percent">
+        <span id="zip-info" class="muted small"></span>
+      </div>
+      <label class="radio"><input type="radio" name="tax-mode" value="none" id="tax-none"> No tax</label>
+    </section>
+
+    <section class="totals" aria-live="polite">
+      <dl id="totals"></dl>
+      <p id="totals-note" class="muted small"></p>
+    </section>
+
+    <section class="stack">
+      <label>Note on the document <textarea id="notes" rows="2" maxlength="1000" placeholder="Thank you for your business."></textarea></label>
+      <label class="check"><input type="checkbox" id="attach" checked> Attach the PDF to this record</label>
+      <label class="check"><input type="checkbox" id="history"> Keep a copy in my ReceiptEdit history</label>
+    </section>
+
+    <details id="key-panel" class="card">
+      <summary>ReceiptEdit API key <span id="key-status" class="muted small"></span></summary>
+      <p class="small">Making the PDF needs a free ReceiptEdit API key (300 documents a month). Previews, totals and sales tax work without one.
+        <a href="https://receiptedit.com/account/developer" target="_blank" rel="noopener">Get a free key</a></p>
+      <form id="key-form" class="zip-row">
+        <input id="api-key" type="password" autocomplete="off" placeholder="Paste your API key" aria-label="ReceiptEdit API key">
+        <button type="submit" class="secondary">Save key</button>
+        <button type="button" id="key-remove" class="link" hidden>Remove</button>
+      </form>
+      <p class="muted small">The key is saved for this Zoho CRM account, so everyone here who opens ReceiptEdit uses it.</p>
+    </details>
+
+    <div class="make-row">
+      <button type="button" id="make" class="primary">Make invoice PDF</button>
+      <span id="make-status" class="muted small"></span>
+    </div>
+
+    <div id="result" class="result" hidden>
+      <p id="result-note"></p>
+      <a id="download" class="primary-link" href="#" download>Download PDF</a>
+    </div>
+  </main>
+
+  <footer class="foot small muted">
+    Sales tax rates by <a href="https://receiptedit.com/sales-tax" target="_blank" rel="noopener">ReceiptEdit</a>.
+    <a href="https://github.com/receiptedit/receiptedit-zoho#readme" target="_blank" rel="noopener">Help</a>
+  </footer>
+
+  <script src="https://live.zwidgets.com/js-sdk/1.4/ZohoEmbededAppSDK.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/money.js"></script>
+  <script src="js/crm-map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

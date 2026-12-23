@@ -1,0 +1,22 @@
+{
+  "name": "receiptedit-zoho",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReceiptEdit for Zoho CRM: invoices, quotes and receipts from Deals, Quotes, Sales Orders and Invoices, plus US sales tax by ZIP code.",
+  "author": "ReceiptEdit <hello@receiptedit.com>",
+  "homepage": "https://receiptedit.com/developers",
+  "repository": { "type": "git", "url": "https://github.com/receiptedit/receiptedit-zoho.git" },
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/map.test.js",
+    "test:live": "LIVE=1 node --network-family-autoselection-attempt-timeout=3000 --test --test-concurrency=1 test/live.test.js",
+    "smoke": "node test/smoke.js",
+    "shots": "node test/smoke.js --shots && node scripts/make-images.js",
+    "check:syntax": "node --check crm-widget/app/js/app.js && node --check crm-widget/app/js/crm-map.js && node --check crm-widget/app/js/money.js && node --check crm-widget/app/js/config.js",
+    "pack": "cd crm-widget && zet validate && zet pack"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

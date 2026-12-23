@@ -1,0 +1,8 @@
+node_modules/
+crm-widget/node_modules/
+crm-widget/dist/
+crm-widget/key.pem
+crm-widget/cert.pem
+crm-widget/package-lock.json
+ZET-debug.log
+.DS_Store
